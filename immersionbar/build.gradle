@@ -8,13 +8,20 @@ android {
     defaultConfig {
         minSdkVersion 14
         targetSdkVersion 36
-
-        consumerProguardFiles "consumer-rules.pro"
+        consumerProguardFiles "proguard-rules.pro"
     }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
     lintOptions {
+        disable 'InvalidPackage'
+        disable "ResourceType"
         checkReleaseBuilds false
-        // Or, if you prefer, you can continue to check for errors in release builds,
-        // but continue the build even when errors are found:
         abortOnError false
     }
 }
@@ -23,16 +30,21 @@ dependencies {
     compileOnly 'androidx.appcompat:appcompat:1.4.1'
 }
 
+// 【可选但推荐】生成源码包（JitPack会自动识别，方便开发者查看源码）
+tasks.register('sourceJar', Jar) {
+    from android.sourceSets.main.java.srcDirs
+    archiveClassifier = 'sources' // 源码包后缀
+}
+
 // JitPack 发布配置
 afterEvaluate {
     publishing {
         publications {
             release(MavenPublication) {
                 // 使用 Gradle 8+ 的方式
-                groupId = 'com.github.OCNYang'
+                groupId = 'com.github.zhanghuibiao'
                 artifactId = 'immersionbar'
-                version = rootProject.ext.immersionbar_version
-
+                version = "3.3.0"
                 // 手动添加 AAR
                 artifact("$buildDir/outputs/aar/immersionbar-release.aar")
             }
@@ -41,9 +53,10 @@ afterEvaluate {
 }
 
 // 确保在 publish 之前构建 AAR
-tasks.withType(PublishToMavenRepository) {
+tasks.withType(PublishToMavenRepository).configureEach {
     dependsOn 'assembleRelease'
 }
-tasks.withType(PublishToMavenLocal) {
+
+tasks.withType(PublishToMavenLocal).configureEach {
     dependsOn 'assembleRelease'
 }
