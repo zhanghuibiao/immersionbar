@@ -1,0 +1,33 @@
+/*
+pluginManagement {
+    repositories {
+        //yto maven
+        maven {
+            allowInsecureProtocol = true
+            url "http://10.130.132.94:8081/repository/Android/"
+        }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url "https://jitpack.io" }
+//        mavenCentral()
+//        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+
+        //yto maven
+        maven {
+            allowInsecureProtocol = true
+            url "http://10.130.132.94:8081/repository/Android/"
+        }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url "https://jitpack.io" }
+//        mavenCentral()
+//        gradlePluginPortal()
+    }
+}*/
+
+include ':immersionbar', ':immersionbar-ktx', ':immersionbar-components', ':immersionbar-sample'
